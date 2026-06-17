@@ -1,0 +1,31 @@
+cc_library_shared {
+    name: "libbundleaidl_ti",
+    srcs: [
+        ":effectCommonFile",
+        "Aidl/BundleContext.cpp",
+        "Aidl/EffectBundleAidl.cpp",
+    ],
+    static_libs: ["libmusicbundle"],
+    defaults: [
+        "aidlaudioeffectservice_defaults",
+    ],
+    local_include_dirs: ["Aidl"],
+    header_libs: [
+        "libaudioeffects",
+        "libhardware_headers",
+    ],
+    shared_libs: [
+        "libaudio_aidl_conversion_common_ndk",
+        "libaudioutils",
+        "liblog",
+        "libstagefright_foundation",
+    ],
+    cflags: [
+        "-DBACKEND_NDK",
+        "-Wthread-safety",
+    ],
+    relative_install_path: "soundfx",
+    visibility: [
+        "//hardware/ti/am62x/audio/apex/com.android.harware.audio.ti",
+    ],
+}

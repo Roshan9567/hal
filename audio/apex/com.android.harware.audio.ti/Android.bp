@@ -1,0 +1,33 @@
+package {
+    default_team: "trendy_team_android_media_audio_framework",
+    // See: http://go/android-license-faq
+    // A large-scale-change added 'default_applicable_licenses' to import
+    // all of the 'license_kinds' from "hardware_interfaces_license"
+    // to get the below license kinds:
+    //   SPDX-license-identifier-Apache-2.0
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+apex {
+    name: "com.android.hardware.audio.ti",
+    manifest: "manifest.json",
+    file_contexts: "file_contexts",
+    key: "com.android.hardware.key",
+    certificate: ":com.android.hardware.certificate",
+    updatable: false,
+    vendor: true,
+
+    binaries: [
+        "android.hardware.audio.service-aidl.ti",
+        "android.hardware.audio.effect.service-aidl.ti",
+    ],
+    prebuilts: [
+        "android.hardware.audio.service-aidl.ti.rc",
+        "android.hardware.audio.service-aidl.ti.xml",
+        "android.hardware.bluetooth.audio.xml",
+    ],
+    native_shared_libs: [
+        "libbundleaidl_ti",
+        "libvisualizeraidl_ti",
+    ],
+}
